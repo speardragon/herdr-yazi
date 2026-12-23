@@ -12,7 +12,9 @@ command = ["bash", "-c", "command -v yazi >/dev/null 2>&1 || { [ \"$(uname -s)\"
 id = "explorer"
 title = "Explorer"
 placement = "split"
-command = ["bash", "-c", "exec yazi"]
+# Run yazi through the user's login shell so it is found even when the herdr server
+# started with a minimal PATH (e.g. on a remote machine started over plain ssh)
+command = ["sh", "-c", "exec \"${SHELL:-/bin/sh}\" -lc 'exec yazi'"]
 
 [[actions]]
 id = "open"
